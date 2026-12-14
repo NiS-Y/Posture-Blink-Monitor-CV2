@@ -10,7 +10,7 @@ PostureSense uses your webcam to help you notice changes in your sitting posture
 
 **Experimental awareness tool, not a medical device.**
 
-Live demo: (add Netlify link)
+Live demo: https://posturesense-blink.netlify.app/
 
 [Quick start](#quick-start) · [Privacy](#privacy) · [How it works](#how-it-works) · [Tests](#tests) · [Python app](#original-python-version)
 
