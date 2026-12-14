@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; worker-src 'self' blob:; img-src 'self'; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<link rel="icon" href="../mark.svg">
+<title>PostureSense | Golden tests</title>
+<link rel="stylesheet" href="test.css">
+<main>
+<h1>PostureSense · Golden tests</h1>
+<p>Synthetic landmarks only · Python reference vs browser modules · No camera access</p>
+<h2 id="status" aria-live="polite">Running…</h2>
+<section id="results"></section>
+<p>Numeric tolerance is 10⁻⁹. The canvas check uses detector spies. Reload to run again.</p>
+</main>
+<script type="module" src="browser.js"></script>
+</html>

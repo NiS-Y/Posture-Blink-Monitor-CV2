@@ -1,0 +1,12 @@
+{
+  "id": "./",
+  "name": "PostureSense",
+  "short_name": "PostureSense",
+  "description": "Local webcam reminders for posture and eye comfort.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8faf9",
+  "theme_color": "#087b70",
+  "icons": [{"src": "mark.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}]
+}

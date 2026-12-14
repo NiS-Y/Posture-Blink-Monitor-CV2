@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#087b70">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; worker-src 'self' blob:; img-src 'self'; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<link rel="manifest" href="manifest.webmanifest">
+<title>PostureSense · Posture and eye comfort</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/guided.css">
+<script type="module" src="js/ui/app.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<div class="brand"><img src="mark.svg" width="36" height="36" alt="">PostureSense</div>
+<nav aria-label="Preferences">
+<button data-panel="privacy" aria-label="Privacy"><i data-i="shield"></i><span>Privacy</span></button>
+<button data-panel="settings" aria-label="Settings"><i data-i="settings"></i><span>Settings</span></button>
+<button id="theme" aria-label="Toggle color theme"><i data-i="moon"></i></button>
+</nav></div></header>
+<aside id="update" hidden aria-label="App update"><span role="status">Update available</span> <button id="reload">Reload</button></aside>
+<main class="wrap">
+<section id="home">
+<div class="hero">
+<div class="copy">
+<div class="eyebrow"><i data-i="pulse"></i> Real-time wellness monitor</div>
+<h1 tabindex="-1">Better posture.<br><em>Rested eyes.</em></h1>
+<p>Gentle posture and blink reminders while you work, powered by your webcam.</p>
+<div class="actions"><button class="primary large" id="start">Start monitoring <i data-i="arrow"></i></button>
+<button class="outline" id="openTools">Personalise &amp; test</button></div>
+</div>
+<div class="art" role="img" aria-label="Illustration of upright desk posture with example posture and blink readings">
+<img src="desk.svg" alt="" width="600" height="500">
+<div class="float posture"><i data-i="check"></i>Good posture</div>
+<div class="float blink"><div><i data-i="eye"></i>Blink rate</div><b>16 <small>/ min</small></b>
+<svg viewBox="0 0 80 30" aria-hidden="true"><path d="M1 24C9 24 8 14 14 14S20 21 25 21 31 5 37 5 42 22 49 22 55 12 61 12 66 18 70 18 75 6 79 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+</div></div>
+<div class="benefits">
+<div><i data-i="monitor"></i>Runs on your device</div>
+<div><i data-i="lock"></i>No video uploaded</div>
+<div><i data-i="user"></i>No sign-up</div>
+</div>
+</section>
+<section id="tools" hidden>
+<div class="title"><h1 tabindex="-1">Personalise &amp; test</h1><button class="outline" id="backHome">Home</button></div>
+<div class="toolBar"><div class="seg" role="group" aria-label="Camera view"><button data-view="front">Front</button><button data-view="side">Side</button></div>
+<small>Recordings use short cues. You can stop at any time.</small></div>
+<div class="toolGrid">
+<div class="card"><i data-i="settings"></i><h2>Personalise</h2><p id="setupPlan"></p><small id="activeProfile"></small>
+<button class="primary" id="custom">Personalise</button><button data-panel="settings">Manage profile</button></div>
+<div class="card"><i data-i="pulse"></i><h2>Posture test</h2><p id="trialPlan"></p>
+<label for="subject">Subject ID</label><input id="subject" maxlength="64" autocomplete="off" aria-describedby="finalId"><small id="finalId"></small>
+<button class="primary" id="posture">Start posture test</button></div>
+<div class="card"><i data-i="eye"></i><h2>Eye test</h2><p>Follow 10 blink prompts, then try a staring interval and count your natural blinks.</p>
+<small id="frontOnly"></small><button class="primary" id="eye">Start eye test</button></div>
+</div>
+<div class="title"><h2>Test history</h2><button class="outline" id="clear">Clear history</button></div>
+<p id="historyInfo" role="status"></p><div id="history"></div>
+</section>
+<section id="manual" hidden>
+<form class="card center" id="countForm"><h1 tabindex="-1">Natural blinks</h1>
+<label for="count">How many times did you blink in Step 4?</label>
+<input type="number" inputmode="numeric" min="0" step="1" id="count" placeholder="Optional">
+<p>Leave blank to skip. The camera is off.</p><button type="submit" class="primary">Show results</button></form></section>
+<section id="results" hidden><div class="title"><h1 tabindex="-1">Results</h1><button id="toTools" class="outline">Done</button></div>
+<p id="resultMeta"></p><div class="card" id="reportBody"></div>
+<div class="actions" id="downloads"></div>
+<p class="ethics">These scripted, single-session tests are not clinical validation.</p></section>
+<section id="setup" hidden>
+<div class="title"><h1 tabindex="-1">Camera setup</h1><button class="outline" id="cancel">Cancel</button></div>
+<ol id="steps"><li>Allow camera</li><li>Position yourself</li><li>Calibrate</li></ol>
+<div id="setupViews" class="toolBar"><div class="seg" role="group" aria-label="Camera view"><button data-view="front">Front</button><button data-view="side">Side</button></div><small aria-live="polite" id="switchHint"></small></div>
+<div id="permission" class="card center">
+<i data-i="camera"></i><h2 id="setupTitle">Allow camera access</h2>
+<p id="explain">Your camera helps measure posture and blinks. You can stop it at any time.</p>
+<button id="allow" class="primary">Allow camera</button>
+<div id="loading" hidden role="status"><progress aria-label="Model loading" max="100" value="0"></progress><p></p></div>
+</div>
+<div id="position" class="split" hidden>
+<div id="setupVideo"></div>
+<div class="card center"><div id="stepProgress" hidden><strong></strong><progress max="1" aria-label="Step progress"></progress></div>
+<div id="ring" role="timer" aria-label="Seconds remaining" hidden><b></b></div><h2 id="guideTitle" aria-live="polite">Find your position</h2>
+<strong id="prompt" aria-live="assertive" hidden>BLINK NOW</strong>
+<p id="guide"></p><div id="visible" class="pill" role="status"></div>
+<button id="calibrate" class="primary">Start calibration</button></div>
+</div>
+</section>
+<section id="dashboard" hidden>
+<div class="title"><div><div class="eyebrow" id="viewLabel"></div><h1 tabindex="-1">Live session</h1></div>
+<button id="end" class="outline"><i data-i="stop"></i>End session</button></div>
+<div class="split"><div id="liveVideo"></div>
+<div class="metrics">
+<div class="card postureCard"><div class="label"><i data-i="pulse"></i>Posture <small id="share"></small></div>
+<div id="status" class="pill" role="status"></div><p id="issues" aria-live="polite"></p>
+<div id="loads"></div></div>
+<div class="card rate"><div><div class="label"><i data-i="eye"></i>Blink rate</div>
+<p id="rateNote"></p><small id="blinkTotal"></small></div><div id="gauge"><b id="rate">–</b><small>/ min</small></div></div>
+<div class="card numbers"><div>Session<b id="elapsed">00:00</b></div><div>Breaks taken<b id="taken">0</b></div><div>Next break<b id="next">20:00</b></div></div>
+</div></div>
+<div class="charts"><div class="card"><h2>Posture timeline</h2><canvas id="timeline" role="img" aria-label="Session posture history"></canvas>
+<div class="legend"><span>Good</span><span>Checking</span><span>Alert</span><span>Out of view</span></div></div>
+<div class="card"><h2>Blink rate <small>per minute</small></h2><canvas id="spark" role="img" aria-label="Blinks per minute over time"></canvas><small id="historyNote"></small></div></div>
+</section>
+<section id="summary" hidden>
+<div class="title"><h1 tabindex="-1">Session summary</h1><button class="outline" id="homeBtn">Done</button></div>
+<div class="card"><p id="duration"></p><div id="totals"></div><h2>Posture issues</h2><div id="breakdown"></div>
+<p>Good posture uses time marked good or alert. Issues are counted in one-second samples and can occur together.</p></div>
+<div class="actions"><button class="primary" id="again">Start another session</button><button id="csv" class="outline"><i data-i="download"></i>Download CSV</button><button id="report" class="outline"><i data-i="download"></i>Download report image</button></div>
+</section>
+<div id="feed" hidden><video muted autoplay playsinline aria-hidden="true"></video>
+<canvas id="overlay" aria-label="Camera preview with posture landmarks" role="img"></canvas>
+<span class="feedLabel"></span></div>
+<div id="toast" hidden><span role="status" id="message"></span><div><button id="complete">Break taken</button><button id="dismiss">Dismiss</button><button id="snooze">Snooze 10 min</button></div></div>
+</main>
+<footer class="wrap"><span>Experimental awareness tool, not a medical device.</span>
+<button data-panel="privacy" id="offline"><i data-i="cloud"></i><span>Preparing offline access</span></button></footer>
+<dialog id="drawer" aria-labelledby="panelTitle">
+<div class="title"><h2 id="panelTitle">Settings</h2><button id="close" aria-label="Close panel"><i data-i="x"></i></button></div>
+<div id="privacy" hidden><h3>Video is processed on your device and never uploaded.</h3>
+<p>MediaPipe measures body landmarks and eye movements in this browser. Side view measures posture only. Camera access ends when you stop the session or leave the page.</p>
+<h3>What stays on this device</h3>
+<p>Only settings and fitted or imported profiles go into localStorage. Session measurements stay in memory until you leave the summary or close the page. Downloads are saved only when you request them.</p>
+<p>Test results and IDs live only in memory until you clear history, reload or leave this page.</p>
+<p>Your browser caches the app, models and MediaPipe runtime for offline use. No video, photos or session data enter this cache. Clear site data to remove it and your preferences.</p>
+<p id="cacheNote"></p><button id="retryCache" class="outline">Check offline access</button>
+</div>
+<div id="settings">
+<fieldset><legend>Camera view</legend><div class="seg"><button data-view="front">Front</button><button data-view="side">Side</button></div>
+<small id="viewNote"></small></fieldset>
+<label>Appearance<select id="appearance"><option value="system">Use device theme</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+<label>Alert sensitivity<select id="sensitivity"><option>Relaxed</option><option>Balanced</option><option>Strict</option></select></label>
+<small id="presetNote"></small>
+<label class="sound" for="sound">Alert sound <span class="switch"><input type="checkbox" role="switch" id="sound" aria-label="Alert sound"><span aria-hidden="true"></span></span></label>
+<small>Guided recording cues play independently of monitoring alerts.</small>
+<label>Break reminder<select id="interval"><option value="15">15 minutes</option><option value="20">20 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option></select></label>
+<small>Look 20 feet away for 20 seconds. Changes apply next session.</small>
+<button id="recal" class="outline">Recalibrate</button>
+<fieldset><legend>Threshold profile</legend><p id="profileNote"></p>
+<div class="actions"><button id="importBtn" class="outline">Import JSON</button><button id="exportBtn" class="outline">Export JSON</button><button id="reset">Reset to defaults</button></div>
+<input type="file" id="file" hidden accept=".json,application/json"><small role="status" id="fileNote"></small></fieldset>
+</div></dialog>
+</body></html>

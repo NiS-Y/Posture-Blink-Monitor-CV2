@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 500">
+<defs>
+<linearGradient id="sky" x2="1" y2="1"><stop stop-color="#d3eee6"/><stop offset="1" stop-color="#b5e5d8"/></linearGradient>
+<linearGradient id="shirt" x2=".8" y2="1"><stop stop-color="#309c8c"/><stop offset="1" stop-color="#087164"/></linearGradient>
+<linearGradient id="metal" x2=".9" y2=".5"><stop stop-color="#f6faf8"/><stop offset="1" stop-color="#acc6c2"/></linearGradient>
+<pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#468f7e" opacity=".37"/></pattern>
+<clipPath id="cut"><path d="M0 0H600V415H426Q315 521 174 449Q117 420 91 378H0Z"/></clipPath>
+</defs>
+<circle cx="300" cy="255" r="215" fill="url(#sky)"/>
+<path fill="url(#dots)" d="M55 127h94v106H55zM472 189h103v95H472z"/>
+<g clip-path="url(#cut)">
+<path d="M332 44v267M400 64v243M288 120h177M299 196h204" stroke="white" stroke-width="5" opacity=".42"/>
+<path fill="white" opacity=".35" d="M338 306v-79h26v-28h18v74h41v-51h15v13h22v71"/>
+<!-- Chair -->
+<path d="M91 270q-3-14 13-14h51q14 0 17 16l20 130h131l-9 32H122Z" fill="#284b4b"/>
+<path d="M102 256h37q14 0 17 17l24 140h-29l-21-136q-4-20-28-21" fill="#49726e"/>
+<path d="M172 375q30-28 106-12l76 32q19 13 10 80H175Z" fill="#193e42"/>
+<!-- Hair and neck -->
+<circle cx="184" cy="104" r="37" fill="#163735"/>
+<path fill="#214846" d="M152 106q0-40 46-36-34 3-46 36"/>
+<path fill="#173b39" d="M200 165c-44-48-6-113 46-99 35-2 58 37 43 63l-49 44Z"/>
+<path fill="#e7a27b" d="M218 138l-13 62 59 16-7-52Z"/>
+<path fill="#b86b54" d="M228 149q3 24 33 41l-3-27Z"/>
+<path fill="#f4b58c" d="M232 110q30 1 46-14l7 18-1 13 10 15q1 3-8 4-1 29-14 29-19 0-37-14l-9-14q-14-2-15-16 1-11 13-5Z"/>
+<path d="M221 140q-7-10 0-9m57 24 7-1" fill="none" stroke="#9b5344" stroke-width="2" stroke-linecap="round"/>
+<path d="M259 118q8-5 15-1m-11 11q6 2 10-1" stroke="#183837" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M225 129q12-4 13-26l-22 8Z" fill="#173b39"/>
+<circle cx="222" cy="146" r="4" fill="#fae8b2"/>
+<path d="M189 112q5-37 46-40m-35 33q14-28 51-28m-88 15q7-16 23-16" fill="none" stroke="#406461" stroke-width="2" stroke-linecap="round"/>
+<!-- Sweater and typing hands -->
+<path d="M203 174q23 14 58 13l5 21q20 15 22 55l-10 96q0 13 12 34-68 15-124-9l14-86-4-68q-1-29 23-40Z" fill="url(#shirt)"/>
+<path d="M199 190q24 16 67 18m-63-28q26 12 58 13" stroke="#76c8ac" stroke-width="2" fill="none"/>
+<path d="M214 238q-6 25 3 79 5 38 60 45l4-55Z" fill="#085e58"/>
+<path d="M272 259l36 61 66 8-8 21h-93Z" fill="#105f59"/>
+<path fill="#eaa17a" d="M359 325l40-8 29 11 5 9h-77Z"/>
+<path fill="#f7ba90" d="M341 337l34-10q9-2 19 1l20 10 7 10h-16l-29-2-29 8Z"/>
+<path d="M218 251q12-49 46-21 10 10 11 42l5 52 64 6 4 29-91 3q-23 0-29-24Z" fill="#39a391"/>
+<path d="M221 259l9 72q5 21 29 20l87-2 2 10-91 3q-23 0-29-24Z" fill="#258b7e"/>
+<path d="M280 324l-13 4m13-4-8-6m59 13 3 28" stroke="#176f68" fill="none" stroke-width="2"/>
+<path d="M340 328l11-1 4 32-12 1Z" fill="#72c7ab"/>
+<!-- Keyboard and display -->
+<path fill="#536c70" d="M377 347h93v12h-91q-8 0-8-6v-6Z"/>
+<path fill="#738e91" d="M444 346l29-107q1-6 9-6h103l-27 118H444Z"/>
+<path fill="url(#metal)" d="M450 347l28-107q1-6 9-6h95q9 0 6 9l-28 106Z"/>
+<ellipse cx="520" cy="294" rx="8" ry="9" transform="skewX(-12) translate(62)" fill="#eff8f6"/>
+<path fill="#9fbbb9" d="M436 347h125l-4 12H432Z"/>
+<rect x="316" y="359" width="278" height="14" rx="6" fill="#dba675"/>
+<path d="M335 373h245v7H335Z" fill="#936447"/>
+<path fill="#395f60" d="M364 380h14v110h-14Z"/>
+<!-- Alignment guide -->
+<path d="M218 135q-19 61-21 102t-4 114" fill="none" stroke="#f0fff7" stroke-width="3" stroke-dasharray="5 6" stroke-linecap="round"/>
+<g fill="#0f8b76" stroke="#f4fffa" stroke-width="4"><circle cx="218" cy="135" r="7"/><circle cx="199" cy="218" r="8"/><circle cx="195" cy="283" r="7"/><circle cx="193" cy="349" r="7"/></g>
+</g>
+<g fill="#4da690"><path d="M101 66q2 15 14 16-12 3-14 17-2-14-14-17 12-1 14-16M521 128q2 11 11 13-9 1-11 12-2-11-11-12 9-2 11-13"/></g>
+</svg>

@@ -1,0 +1,4 @@
+body{font:16px/1.55 system-ui;margin:6vh auto;padding:0 5vw;max-width:850px;color:#182932;background:#f3f7f7}
+h1{font-size:1.6rem;margin:0}p{color:#435963}section{background:white;border:1px solid #cedbde;border-radius:12px;padding:1rem}
+article{padding:.55rem;border-bottom:1px solid #e0ebec}strong{color:#056554;margin-right:1rem}
+pre,.failed{color:#a22023;white-space:pre-wrap;overflow-wrap:anywhere}

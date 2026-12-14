@@ -1,0 +1,8 @@
+# Reconstructed from the reference Python 3.12 environment.
+# The contrib build provides cv2 and is required by MediaPipe.
+mediapipe==1.3.0
+opencv-contrib-python==5.1.0.95
+numpy==2.5.5
+matplotlib==3.11.2
+Pillow==13.0.0
+
